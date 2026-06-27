@@ -1,0 +1,135 @@
+<header class="header" [class.header--mega-open]="megaMenuOpen">
+  <div class="header__container">
+    <a routerLink="/" class="header__logo" aria-label="RunOnRun Home">
+      <img
+        src="assets/images/logo.png"
+        alt="RunOnRun logo"
+        width="40"
+        height="40"
+      />
+    </a>
+
+    <button
+      class="header__menu-toggle"
+      type="button"
+      aria-label="Toggle navigation menu"
+      (click)="toggleMenu()"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav
+      class="header__nav"
+      [class.header__nav--open]="menuOpen"
+      aria-label="Main navigation"
+    >
+      <div
+        *ngFor="let link of navLinks"
+        class="header__nav-item"
+        [class.header__nav-item--mega]="link.mega"
+        [class.header__nav-item--mega-active]="
+          link.mega && megaMenuOpen && activeNavLink === link
+        "
+        (mouseenter)="link.mega ? openMegaMenu(link) : closeMegaMenu()"
+        (mouseleave)="link.mega ? closeMegaMenu() : null"
+      >
+        <a
+          [routerLink]=""
+          [queryParams]="link.queryParams"
+          routerLinkActive="header__link--active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="header__link"
+          (click)="toggleMegaMenuFromClick($event, link.mega)"
+        >
+          {{ link.label }}
+        </a>
+      </div>
+    </nav>
+
+    <div class="header__actions">
+      <button type="button" class="header__action" aria-label="Search">
+        <app-icon name="search" [size]="22"></app-icon>
+        <span class="header__tooltip">Search</span>
+      </button>
+      <button type="button" class="header__action" aria-label="Wishlist">
+        <app-icon name="heart" [size]="22"></app-icon>
+        <span class="header__tooltip">Wishlist</span>
+      </button>
+      <button
+        type="button"
+        class="header__action header__action--cart"
+        aria-label="Shopping cart"
+        (click)="openCart()"
+      >
+        <app-icon name="cart" [size]="22"></app-icon>
+        <span class="header__tooltip">Bag</span>
+        <span class="header__badge">{{ cart.itemCount() }}</span>
+      </button>
+      <a
+        routerLink="/products"
+        class="header__avatar"
+        aria-label="User profile"
+      >
+        <img
+          src="assets/images/20.png"
+          alt="User profile"
+          width="36"
+          height="36"
+        />
+        <span class="header__tooltip">Account</span>
+      </a>
+    </div>
+  </div>
+
+  <div
+    class="mega-menu"
+    *ngIf="megaMenuOpen && activeNavLink?.featured"
+    (mouseenter)="openMegaMenu(activeNavLink)"
+    (mouseleave)="closeMegaMenu()"
+  >
+    <div class="mega-menu__container">
+      <div class="mega-menu__columns">
+        <div
+          *ngFor="let column of megaMenuColumns.slice(0, 4)"
+          class="mega-menu__column"
+        >
+          <h3 class="mega-menu__title">{{ column.title }}</h3>
+          <ul class="mega-menu__links">
+            <li *ngFor="let item of column.links">
+              <a
+                [routerLink]="item.route"
+                [queryParams]="item.queryParams"
+                (click)="closeMegaMenu()"
+              >
+                {{ item.label }}
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="mega-menu__featured">
+          <div class="mega-menu__card">
+            <img
+              [src]="activeNavLink.featured.image"
+              [alt]="activeNavLink.featured.title"
+              loading="lazy"
+              class="mega-menu__image"
+            />
+            <h3 class="mega-menu__featured-title">
+              {{ activeNavLink.featured.title }}
+            </h3>
+            <a
+              [routerLink]="activeNavLink.featured.route"
+              class="mega-menu__explore"
+              (click)="closeMegaMenu()"
+            >
+              {{ activeNavLink.featured.linkText }}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

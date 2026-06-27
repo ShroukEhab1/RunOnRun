@@ -1,0 +1,351 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+.pdp {
+  @include section-padding;
+
+  &__container {
+    @include container;
+  }
+
+  &__hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $spacing-3xl;
+    margin: $spacing-2xl 0;
+  }
+
+  &__main-image {
+    background: $color-bg-light;
+    border-radius: $border-radius-lg;
+    padding: $spacing-2xl;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    img {
+      max-height: 400px;
+      object-fit: contain;
+    }
+  }
+
+  &__thumbs {
+    display: flex;
+    gap: $spacing-sm;
+    margin-top: $spacing-md;
+    flex-wrap: wrap;
+  }
+
+  &__thumb {
+    width: 72px;
+    height: 72px;
+    border: 2px solid transparent;
+    border-radius: $border-radius-sm;
+    overflow: hidden;
+    cursor: pointer;
+    background: $color-bg-light;
+    padding: 4px;
+
+    &--active {
+      border-color: $color-text-primary;
+    }
+
+    &--more {
+      @include flex-center;
+      font-size: $font-size-xs;
+      color: $color-text-secondary;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+
+  &__title {
+    font-size: $font-size-h2;
+    font-weight: 700;
+    margin-bottom: $spacing-xs;
+  }
+
+  &__category {
+    color: $color-text-secondary;
+    font-size: $font-size-small;
+    margin-bottom: $spacing-md;
+  }
+
+  &__rating {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    margin-bottom: $spacing-md;
+  }
+
+  &__reviews-link {
+    font-size: $font-size-small;
+    color: $color-text-secondary;
+    text-decoration: underline;
+  }
+
+  &__desc {
+    color: $color-text-secondary;
+    line-height: 1.7;
+    margin-bottom: $spacing-lg;
+  }
+
+  &__price {
+    font-size: $font-size-h2;
+    font-weight: 700;
+    margin-bottom: $spacing-lg;
+  }
+
+  &__option {
+    margin-bottom: $spacing-lg;
+  }
+
+  &__option-label {
+    font-weight: 600;
+    font-size: $font-size-small;
+    display: block;
+    margin-bottom: $spacing-sm;
+  }
+
+  &__option-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $spacing-sm;
+  }
+
+  &__size-guide {
+    font-size: $font-size-small;
+    text-decoration: underline;
+    color: $color-text-secondary;
+  }
+
+  &__colors {
+    display: flex;
+    gap: $spacing-sm;
+  }
+
+  &__color {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: border-color $transition-fast, transform $transition-fast;
+
+    &:hover {
+      transform: scale(1.1);
+      border-color: rgba(0, 0, 0, 0.3);
+    }
+
+    &--active {
+      border-color: $color-text-primary;
+    }
+  }
+
+  &__sizes {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: $spacing-sm;
+  }
+
+  &__size {
+    padding: 10px;
+    border: 1px solid $color-border;
+    border-radius: $border-radius-sm;
+    background: $color-white;
+    font-size: $font-size-small;
+    cursor: pointer;
+    transition: background $transition-fast, color $transition-fast, border-color $transition-fast;
+
+    &:hover:not(&--active) {
+      border-color: $color-text-primary;
+    }
+
+    &--active {
+      background: $color-primary;
+      color: $color-white;
+      border-color: $color-primary;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    gap: $spacing-sm;
+    margin-bottom: $spacing-md;
+  }
+
+  &__wishlist {
+    width: 52px;
+    height: 52px;
+    border: 1px solid $color-border;
+    border-radius: $border-radius-md;
+    background: $color-white;
+    cursor: pointer;
+    @include flex-center;
+    flex-shrink: 0;
+    transition: color $transition-fast, border-color $transition-fast;
+
+    &:hover {
+      color: $color-primary;
+      border-color: $color-primary;
+    }
+  }
+
+  &__delivery {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    font-size: $font-size-small;
+    color: $color-text-secondary;
+  }
+
+  &__reviews {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: $spacing-2xl;
+  }
+
+  &__review {
+    padding-bottom: $spacing-lg;
+    margin-bottom: $spacing-lg;
+    border-bottom: 1px solid $color-border;
+
+    p {
+      font-size: $font-size-small;
+      color: $color-text-secondary;
+      line-height: 1.6;
+      margin: $spacing-sm 0;
+    }
+  }
+
+  &__review-header {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+
+    img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+    }
+
+    div {
+      flex: 1;
+
+      strong {
+        display: block;
+        font-size: $font-size-small;
+      }
+
+      span {
+        font-size: $font-size-xs;
+        color: $color-text-secondary;
+      }
+    }
+  }
+
+  &__review-actions {
+    display: flex;
+    gap: $spacing-md;
+
+    button {
+      background: none;
+      border: none;
+      font-size: $font-size-xs;
+      color: $color-text-secondary;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+  }
+
+  &__reviews-score {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: $spacing-sm;
+  }
+
+  &__bar-row {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    margin-bottom: 4px;
+    font-size: $font-size-xs;
+
+    span:first-child {
+      width: 12px;
+    }
+  }
+
+  &__bar-count {
+    min-width: 20px;
+    text-align: right;
+    color: $color-text-secondary;
+  }
+
+  &__bar {
+    flex: 1;
+    height: 8px;
+    background: $color-bg-light;
+    border-radius: $border-radius-pill;
+
+    div {
+      height: 100%;
+      background: #fbbf24;
+      border-radius: $border-radius-pill;
+    }
+  }
+
+  &__details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $spacing-sm $spacing-lg;
+
+    @include respond-to(md) {
+      grid-template-columns: 1fr;
+    }
+
+    li {
+      font-size: $font-size-small;
+      color: $color-text-secondary;
+      padding-left: $spacing-md;
+      position: relative;
+
+      &::before {
+        content: '•';
+        position: absolute;
+        left: 0;
+      }
+    }
+  }
+
+  &__related {
+    margin-top: $spacing-3xl;
+  }
+
+  &__related-title {
+    font-size: $font-size-h3;
+    font-weight: 700;
+    margin-bottom: $spacing-lg;
+  }
+
+  @include respond-to(md) {
+    &__hero {
+      grid-template-columns: 1fr;
+    }
+
+    &__reviews {
+      grid-template-columns: 1fr;
+    }
+
+    &__sizes {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+}

@@ -1,0 +1,74 @@
+<div
+  class="drawer-backdrop"
+  *ngIf="cart.drawerOpen()"
+  (click)="close()"
+  role="presentation"
+></div>
+
+<aside
+  class="drawer"
+  [class.drawer--open]="cart.drawerOpen()"
+  role="dialog"
+  aria-label="Shopping bag"
+  aria-modal="true"
+>
+  <div class="drawer__header">
+    <h2 class="drawer__title">
+      Product Added To Bag ({{ cart.itemCount() }} items)
+    </h2>
+    <button
+      type="button"
+      class="drawer__close"
+      aria-label="Close cart"
+      (click)="close()"
+    >
+      <app-icon name="close" [size]="20"></app-icon>
+    </button>
+  </div>
+
+  <div class="drawer__items">
+    <app-cart-line-item
+      *ngFor="let item of cart.cartItems()"
+      [item]="item"
+      [compact]="true"
+      (quantityChange)="onQuantityChange(item.id, $event)"
+      (remove)="onRemove(item.id)"
+    ></app-cart-line-item>
+  </div>
+
+  <div class="drawer__summary">
+    <div class="drawer__row">
+      <span>Subtotal</span>
+      <span>${{ cart.subtotal() }}</span>
+    </div>
+    <div class="drawer__row">
+      <span>Delivery</span>
+      <span>Free</span>
+    </div>
+    <p class="drawer__shipping-msg">You unlocked Free Shipping!</p>
+    <div class="drawer__row drawer__row--total">
+      <span>Total</span>
+      <span>${{ cart.subtotal() }}</span>
+    </div>
+  </div>
+
+  <div class="drawer__actions">
+    <app-button
+      variant="outline"
+      [routerLink]="['/cart']"
+      [fullWidth]="true"
+      [label]="'View Bag (' + cart.itemCount() + ')'"
+      (clicked)="close()"
+    >
+    </app-button>
+
+    <app-button
+      variant="dark"
+      [routerLink]="['/checkout']"
+      [fullWidth]="true"
+      label="Checkout"
+      (clicked)="close()"
+    >
+    </app-button>
+  </div>
+</aside>

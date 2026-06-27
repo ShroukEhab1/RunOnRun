@@ -1,0 +1,105 @@
+@use '../../../../styles/variables' as *;
+
+.product-card {
+  &__link {
+    display: block;
+    transition: transform $transition-fast;
+
+    &:hover {
+      .product-card__image {
+        transform: scale(1.05);
+      }
+
+      .product-card__image-wrap {
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+      }
+
+      .product-card__wishlist {
+        color: $color-primary;
+        transform: scale(1.1);
+      }
+
+      .product-card__name {
+        color: $color-primary;
+      }
+    }
+  }
+
+  &__image-wrap {
+    position: relative;
+    background: $color-bg-light;
+    border-radius: $border-radius-md;
+    aspect-ratio: 1;
+    margin-bottom: $spacing-md;
+    overflow: hidden;
+    transition: box-shadow $transition-fast;
+  }
+
+  &__image {
+    position: absolute;
+    inset: $spacing-lg;
+    width: calc(100% - #{$spacing-lg * 2});
+    height: calc(100% - #{$spacing-lg * 2});
+    object-fit: contain;
+    object-position: center;
+    transition: transform $transition-base;
+  }
+
+  &__wishlist {
+    position: absolute;
+    top: $spacing-md;
+    right: $spacing-md;
+    background: $color-white;
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $color-text-secondary;
+    box-shadow: $shadow-card;
+    transition: color $transition-fast, transform $transition-fast;
+
+    &:hover {
+      color: $color-primary;
+    }
+  }
+
+  &__name {
+    font-size: $font-size-body;
+    font-weight: 600;
+    margin-bottom: $spacing-xs;
+    transition: color $transition-fast;
+  }
+
+  &__category {
+    font-size: $font-size-small;
+    color: $color-text-secondary;
+    margin-bottom: $spacing-sm;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  &__price {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+  }
+
+  &__current {
+    font-weight: 700;
+    color: $color-text-primary;
+
+    &--sale {
+      color: $color-primary;
+    }
+  }
+
+  &__original {
+    font-size: $font-size-small;
+    color: $color-text-secondary;
+    text-decoration: line-through;
+  }
+}

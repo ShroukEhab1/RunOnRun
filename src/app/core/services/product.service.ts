@@ -1,0 +1,257 @@
+import { Injectable } from '@angular/core';
+import { Product, ProductReview } from '../models/product.model';
+
+const defaultReviews: ProductReview[] = [
+  {
+    id: '1',
+    author: 'Emma W.',
+    avatar: 'assets/images/9.png',
+    date: 'Yesterday',
+    rating: 5,
+    comment:
+      'Absolutely incredible shoe! The handcrafted stitching is flawless.',
+    helpful: 32,
+    notHelpful: 2,
+  },
+  {
+    id: '2',
+    author: 'Layla D.',
+    avatar: 'assets/images/10.png',
+    date: '2 days ago',
+    rating: 5,
+    comment: 'Good shoes.',
+    helpful: 18,
+    notHelpful: 1,
+  },
+  {
+    id: '3',
+    author: 'Cyhan R.',
+    avatar: 'assets/images/11.png',
+    date: '3 days ago',
+    rating: 5,
+    comment: 'Is it suitable for running?',
+    helpful: 1,
+    notHelpful: 0,
+  },
+];
+
+const products: Product[] = [
+  {
+    id: '1',
+    slug: 'runonrun-nitroglide-x1',
+    name: 'RunOnRun NitroGlide X1',
+    category: 'Men Shoes',
+    subcategory: "Men's Running",
+    price: 995,
+    image: 'assets/images/7.png',
+    images: [
+      'assets/images/7.png',
+      'assets/images/8.png',
+      'assets/images/9.png',
+      'assets/images/10.png',
+      'assets/images/11.png',
+    ],
+    colors: [
+      { name: 'Red', hex: '#FB205A' },
+      { name: 'Dark Grey', hex: '#3F3F46' },
+      { name: 'Light Blue', hex: '#93C5FD' },
+      { name: 'Blue', hex: '#255AF6' },
+    ],
+    sizes: [35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46],
+    description:
+      'Engineered for speed and comfort, the NitroGlide X1 features nitrogen-infused foam cushioning and a breathable mesh upper for all-day performance.',
+    details: [
+      'Premium mesh upper',
+      'Nitrogen-infused foam sole',
+      'Ultra-lightweight design',
+      'Reflective streetwear details',
+      'Regular fit',
+      'Handmade precision',
+    ],
+    rating: 4.8,
+    reviewCount: 42,
+    reviews: defaultReviews,
+    inStock: true,
+    activity: 'running',
+    gender: 'men',
+  },
+  {
+    id: '2',
+    slug: 'runonrun-aeroboost-one',
+    name: 'RunOnRun AeroBoost One',
+    category: 'Men Shoes',
+    subcategory: "Men's Running",
+    price: 995,
+    image: 'assets/images/21.png',
+    images: ['assets/images/21.png', 'assets/images/22.png'],
+    colors: [
+      { name: 'Vanilla', hex: '#F5E6D3' },
+      { name: 'Blue', hex: '#255AF6' },
+      { name: 'Orange', hex: '#F97316' },
+    ],
+    sizes: [36, 37, 38, 39, 40, 41, 42, 43, 44],
+    description:
+      'Premium performance running shoe with responsive cushioning and sleek design.',
+    details: ['Premium mesh upper', 'Ultra-lightweight design', 'Regular fit'],
+    rating: 4.7,
+    reviewCount: 89,
+    reviews: defaultReviews,
+    inStock: true,
+    activity: 'running',
+    gender: 'men',
+  },
+  {
+    id: '3',
+    slug: 'run-cloud-six',
+    name: 'Run Cloud Six',
+    category: "Men's Running",
+    subcategory: "Men's Running",
+    price: 250,
+    originalPrice: 500,
+    salePercent: 20,
+    image: 'assets/images/19.png',
+    images: ['assets/images/19.png'],
+    colors: [{ name: 'White', hex: '#FFFFFF' }],
+    sizes: [38, 39, 40, 41, 42, 43, 44, 45],
+    description: 'Cloud-like comfort for everyday runners.',
+    details: ['Cloud cushioning', 'Breathable upper'],
+    rating: 4.5,
+    reviewCount: 56,
+    reviews: defaultReviews,
+    inStock: true,
+    activity: 'running',
+    gender: 'men',
+  },
+  {
+    id: '4',
+    slug: 'run-apex-nitro',
+    name: 'Run Apex Nitro',
+    category: "Men's Running",
+    subcategory: "Men's Running",
+    price: 400,
+    originalPrice: 650,
+    salePercent: 20,
+    image: 'assets/images/6.png',
+    images: ['assets/images/6.png'],
+    colors: [{ name: 'Black', hex: '#1E1E1E' }],
+    sizes: [38, 39, 40, 41, 42, 43],
+    description: 'Professional grade running shoe for serious athletes.',
+    details: ['Pro cushioning', 'Carbon plate'],
+    rating: 4.6,
+    reviewCount: 34,
+    reviews: defaultReviews,
+    inStock: true,
+    activity: 'running',
+    gender: 'men',
+  },
+  {
+    id: '5',
+    slug: 'run-swift-pulse',
+    name: 'Run Swift Pulse',
+    category: "Men's Running",
+    subcategory: "Men's Running",
+    price: 380,
+    originalPrice: 600,
+    salePercent: 20,
+    image: 'assets/images/7.png',
+    images: ['assets/images/7.png'],
+    colors: [{ name: 'Grey', hex: '#71717A' }],
+    sizes: [39, 40, 41, 42, 43, 44],
+    description: 'Built for speed on any terrain.',
+    details: ['Speed plate', 'Grip outsole'],
+    rating: 4.4,
+    reviewCount: 28,
+    reviews: defaultReviews,
+    inStock: true,
+    activity: 'running',
+    gender: 'men',
+  },
+  {
+    id: '6',
+    slug: 'trail-master-x',
+    name: 'Trail Master X',
+    category: "Men's Running",
+    subcategory: "Men's Running",
+    price: 310,
+    originalPrice: 380,
+    salePercent: 18,
+    image: 'assets/images/27.png',
+    images: ['assets/images/27.png'],
+    colors: [{ name: 'Green', hex: '#22C55E' }],
+    sizes: [40, 41, 42, 43, 44, 45],
+    description: 'Conquer trails with confidence.',
+    details: ['Trail grip', 'Water resistant'],
+    rating: 4.3,
+    reviewCount: 19,
+    reviews: defaultReviews,
+    inStock: true,
+    activity: 'training',
+    gender: 'men',
+  },
+  {
+    id: '7',
+    slug: 'urban-flex',
+    name: 'Urban Flex',
+    category: "Men's Running",
+    subcategory: "Men's Running",
+    price: 220,
+    image: 'assets/images/5.png',
+    images: ['assets/images/5.png'],
+    colors: [{ name: 'White', hex: '#FFFFFF' }],
+    sizes: [38, 39, 40, 41, 42],
+    description: 'Street style meets performance.',
+    details: ['Flexible sole', 'Urban design'],
+    rating: 4.2,
+    reviewCount: 15,
+    reviews: defaultReviews,
+    inStock: true,
+    activity: 'lifestyle',
+    gender: 'men',
+  },
+  {
+    id: '8',
+    slug: 'sprint-elite',
+    name: 'Sprint Elite',
+    category: "Men's Running",
+    subcategory: "Men's Running",
+    price: 350,
+    originalPrice: 420,
+    salePercent: 17,
+    image: 'assets/images/28.png',
+    images: ['assets/images/28.png'],
+    colors: [{ name: 'Red', hex: '#FB205A' }],
+    sizes: [39, 40, 41, 42, 43],
+    description: 'Elite performance for competitive runners.',
+    details: ['Carbon fiber', 'Race ready'],
+    rating: 4.9,
+    reviewCount: 42,
+    reviews: defaultReviews,
+    inStock: true,
+    activity: 'running',
+    gender: 'men',
+  },
+];
+
+@Injectable({ providedIn: 'root' })
+export class ProductService {
+  private readonly catalog = products;
+
+  getAll(): Product[] {
+    return this.catalog;
+  }
+
+  getBySlug(slug: string): Product | undefined {
+    return this.catalog.find((p) => p.slug === slug);
+  }
+
+  getBestSellers(): Product[] {
+    const slugs = ['run-cloud-six', 'run-apex-nitro', 'run-swift-pulse'];
+    return slugs
+      .map((slug) => this.catalog.find((p) => p.slug === slug))
+      .filter((p): p is Product => !!p);
+  }
+
+  getRelated(excludeSlug: string, limit = 4): Product[] {
+    return this.catalog.filter((p) => p.slug !== excludeSlug).slice(0, limit);
+  }
+}

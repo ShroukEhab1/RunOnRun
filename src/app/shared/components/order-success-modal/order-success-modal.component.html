@@ -1,0 +1,44 @@
+<div
+  class="modal-backdrop"
+  *ngIf="cart.successModalOpen()"
+  (click)="close()"
+  role="presentation"
+></div>
+
+<div
+  class="modal"
+  *ngIf="cart.successModalOpen()"
+  role="dialog"
+  aria-labelledby="success-title"
+  aria-modal="true"
+>
+  <div class="modal__confetti" aria-hidden="true"></div>
+  <div class="modal__check">
+    <app-icon name="check" [size]="32"></app-icon>
+  </div>
+  <h2 id="success-title" class="modal__title">Your Order is Confirmed !</h2>
+  <p class="modal__text">
+    Thank you for running with us. We are preparing your handcrafted gear for launch.
+  </p>
+  <p class="modal__order-id">Order ID: <strong>#ROR-8492</strong></p>
+
+  <div class="modal__info">
+    <div class="modal__info-item">
+      <app-icon name="truck" [size]="20"></app-icon>
+      <span>Fast 24-48h Delivery</span>
+    </div>
+    <div class="modal__info-item">
+      <app-icon name="box" [size]="20"></app-icon>
+      <span>14-Day Hassle-Free Returns</span>
+    </div>
+  </div>
+
+  <div class="modal__actions">
+    <app-button variant="primary" [routerLink]="['/']" [fullWidth]="true" (clicked)="close()">
+      Continue Shopping
+    </app-button>
+    <app-button variant="outline" [fullWidth]="true" (clicked)="close()">
+      Track Order
+    </app-button>
+  </div>
+</div>

@@ -1,0 +1,61 @@
+// Colors
+$color-primary: #fb205a;
+$color-secondary: #255af6;
+$color-accent-lime: #D9F855;
+$color-text-primary: #1e1e1e;
+$color-text-secondary: #71717a;
+$color-bg-page: #ffffff;
+$color-bg-light: #f3f4f6;
+$color-white: #ffffff;
+$color-black: #000000;
+$color-footer: #1e1e1e;
+$color-success: #22c55e;
+$color-border: #e4e4e7;
+$color-hero-dark: #2a2a2a;
+
+// Typography
+$font-inter: 'Inter', 'Segoe UI', sans-serif;
+$font-racing: 'Racing Sans One', sans-serif;
+
+$font-size-display: 64px;
+$font-size-h1: 48px;
+$font-size-h2: 36px;
+$font-size-h3: 24px;
+$font-size-h4: 20px;
+$font-size-body: 16px;
+$font-size-small: 14px;
+$font-size-xs: 12px;
+
+// Spacing
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 16px;
+$spacing-lg: 24px;
+$spacing-xl: 32px;
+$spacing-2xl: 48px;
+$spacing-3xl: 64px;
+$spacing-4xl: 96px;
+$spacing-section: 80px;
+$container-max: 1320px;
+$container-padding: 60px;
+
+// Border radius
+$border-radius-sm: 4px;
+$border-radius-md: 8px;
+$border-radius-lg: 12px;
+$border-radius-xl: 24px;
+$border-radius-pill: 999px;
+
+// Shadows
+$shadow-card: 0 4px 20px rgba(0, 0, 0, 0.08);
+$shadow-drawer: -4px 0 24px rgba(0, 0, 0, 0.15);
+$shadow-modal: 0 8px 40px rgba(0, 0, 0, 0.2);
+
+// Z-index
+$z-header: 100;
+$z-drawer: 200;
+$z-modal: 300;
+
+// Transitions
+$transition-fast: 0.2s ease;
+$transition-base: 0.3s ease;

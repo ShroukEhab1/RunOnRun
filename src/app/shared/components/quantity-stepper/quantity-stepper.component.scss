@@ -1,0 +1,30 @@
+@use '../../../../styles/variables' as *;
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid $color-border;
+  border-radius: $border-radius-pill;
+  overflow: hidden;
+
+  &__btn {
+    background: none;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    color: $color-text-primary;
+    display: flex;
+    align-items: center;
+
+    &:hover {
+      background: $color-bg-light;
+    }
+  }
+
+  &__value {
+    min-width: 32px;
+    text-align: center;
+    font-weight: 600;
+    font-size: $font-size-small;
+  }
+}

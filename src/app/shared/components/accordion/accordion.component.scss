@@ -1,0 +1,32 @@
+@use '../../../../styles/variables' as *;
+
+.accordion {
+  border-bottom: 1px solid $color-border;
+
+  &__header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: $spacing-lg 0;
+    background: none;
+    border: none;
+    font-size: $font-size-h4;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+    transition: color $transition-fast;
+
+    &:hover {
+      color: $color-primary;
+    }
+  }
+
+  &__icon--open {
+    transform: rotate(180deg);
+  }
+
+  &__body {
+    padding-bottom: $spacing-lg;
+  }
+}

@@ -1,0 +1,77 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.cart-page {
+  @include section-padding;
+
+  &__container {
+    @include container;
+  }
+
+  &__title {
+    @include heading-display;
+    font-size: $font-size-h1;
+    font-weight: 700;
+    margin: $spacing-lg 0 $spacing-2xl;
+
+    @include respond-to(md) {
+      font-size: 32px;
+    }
+  }
+
+  &__count {
+    font-weight: 400;
+    color: $color-text-secondary;
+    font-size: $font-size-h3;
+  }
+
+  &__layout {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: $spacing-2xl;
+    align-items: start;
+  }
+
+  &__empty {
+    color: $color-text-secondary;
+    padding: $spacing-2xl 0;
+
+    a {
+      color: $color-primary;
+      text-decoration: underline;
+    }
+  }
+
+  &__legal {
+    font-size: $font-size-xs;
+    color: $color-text-secondary;
+    margin-top: $spacing-md;
+    line-height: 1.5;
+
+    a {
+      color: $color-text-secondary;
+      text-decoration: underline;
+      transition: color $transition-fast;
+
+      &:hover {
+        color: $color-primary;
+      }
+    }
+  }
+
+  &__also-bought {
+    margin-top: $spacing-4xl;
+
+    h2 {
+      font-size: $font-size-h3;
+      font-weight: 700;
+      margin-bottom: $spacing-lg;
+    }
+  }
+
+  @include respond-to(md) {
+    &__layout {
+      grid-template-columns: 1fr;
+    }
+  }
+}

@@ -1,0 +1,115 @@
+<div class="products-page">
+  <div class="products-page__container">
+    <app-breadcrumbs [items]="breadcrumbs"></app-breadcrumbs>
+
+    <div class="products-page__header">
+      <h1 class="products-page__title">
+        Men's Running Shoes <span class="products-page__count">(6500)</span>
+      </h1>
+      <select
+        class="products-page__sort"
+        [value]="filterService.sortBy()"
+        (change)="filterService.sortBy.set($any($event.target).value)"
+        aria-label="Sort products"
+      >
+        <option value="default">Featured</option>
+        <option value="price-desc">High to Low</option>
+        <option value="price-asc">Low to High</option>
+      </select>
+    </div>
+
+    <button
+      type="button"
+      class="products-page__filter-toggle"
+      (click)="filtersOpen = !filtersOpen"
+    >
+      {{ filtersOpen ? 'Hide Filters' : 'Show Filters' }}
+    </button>
+
+    <div class="products-page__layout">
+      <aside class="filters" [class.filters--open]="filtersOpen">
+        <div class="filters__group">
+          <h3 class="filters__title">Category</h3>
+          <label *ngFor="let cat of categoryOptions" class="filters__check">
+            <input
+              type="checkbox"
+              [checked]="filterService.filters().categories.includes(cat.value)"
+              (change)="filterService.toggleCategory(cat.value)"
+            />
+            {{ cat.label }} ({{ cat.count }})
+          </label>
+        </div>
+
+        <div class="filters__group">
+          <h3 class="filters__title">Size</h3>
+          <div class="filters__sizes">
+            <button
+              *ngFor="let size of sizes"
+              type="button"
+              class="filters__size"
+              [class.filters__size--active]="filterService.filters().sizes.includes(size)"
+              (click)="filterService.toggleSize(size)"
+            >
+              {{ size }}
+            </button>
+          </div>
+        </div>
+
+        <div class="filters__group">
+          <h3 class="filters__title">Price</h3>
+          <input
+            type="range"
+            min="0"
+            max="900"
+            [value]="filterService.filters().priceMax"
+            (input)="onPriceChange($event)"
+            class="filters__range"
+            aria-label="Maximum price"
+          />
+          <p class="filters__price-label">
+            Price: $0.00 - ${{ filterService.filters().priceMax }}.00
+          </p>
+        </div>
+
+        <div class="filters__group">
+          <h3 class="filters__title">Color</h3>
+          <div class="filters__colors">
+            <button
+              *ngFor="let color of colorOptions"
+              type="button"
+              class="filters__color"
+              [style.background]="color.hex"
+              [class.filters__color--active]="filterService.filters().colors.includes(color.hex)"
+              [attr.aria-label]="color.label"
+              (click)="filterService.toggleColor(color.hex)"
+            ></button>
+          </div>
+        </div>
+
+        <div class="filters__group">
+          <h3 class="filters__title">Availability</h3>
+          <label class="filters__check">
+            <input
+              type="checkbox"
+              [checked]="filterService.filters().inStock"
+              (change)="filterService.updateFilters({ inStock: $any($event.target).checked })"
+            />
+            In stock
+          </label>
+          <label class="filters__check">
+            <input
+              type="checkbox"
+              [checked]="filterService.filters().outOfStock"
+              (change)="filterService.updateFilters({ outOfStock: $any($event.target).checked })"
+            />
+            Out of stock
+          </label>
+        </div>
+      </aside>
+
+      <div class="products-page__grid">
+        <app-product-grid [products]="filteredProducts()" [columns]="3"></app-product-grid>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,129 @@
+@use "../../../../styles/variables" as *;
+@use "../../../../styles/mixins" as *;
+// ==========================================
+// 🎛️ التنسيق العام لـ Host الكومبوننت (<app-button>)
+// ==========================================
+:host {
+  display: inline-flex;
+  vertical-align: middle;
+
+  // إذا تم تمرير [fullWidth]="true" أو الكلاس الخاص به ليمتد العرض بالكامل
+  &.btn--full,
+  &[fullWidth="true"] {
+    display: flex;
+    width: 100%;
+  }
+}
+
+// ==========================================
+// 🎯 التنسيق الشامل للزرار أو اللينك الداخلي (.btn)
+// ==========================================
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px; /* الارتفاع المثالي المتناسق مع الديزاين */
+  padding: 12px 24px;
+  border-radius: 4px; /* حواف خفيفة للأزرار، يمكنك تعديلها حسب الحاجة */
+
+  // تنسيقات الخطوط (Typography)
+  font-family: "Inter", sans-serif, system-ui;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  white-space: nowrap;
+
+  // تهيئة افتراضية لعناصر الـ HTML
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  box-sizing: border-box;
+
+  // للتأكد من امتداد الزرار عند استدعاء كلاس الـ full width
+  &--full {
+    width: 100%;
+  }
+
+  // 🌟 التنسيق الجديد للـ span الداخلي لضمان رندرة وتوسط النص (ng-content) بالملي
+  .btn-text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: inherit; /* يرث اللون المخصص من الـ variant المفعّل لضمان عدم اختفائه */
+  }
+
+  // ==========================================
+  // 🎨 الـ Variants اللونية المخصصة للأزرار
+  // ==========================================
+
+  // 1️⃣ الـ Variant: "dark" (الزر الأسود المصمت - مثل Checkout)
+  &--dark {
+    background-color: #111111 !important;
+    color: #ffffff !important; /* لون الخط أبيض صريح */
+    border: 1px solid #111111;
+
+    &:hover {
+      background-color: #333333 !important;
+      border-color: #333333;
+    }
+  }
+
+  // 2️⃣ الـ Variant: "outline" (الزر الأبيض المفرغ بإطار - مثل View Bag)
+  &--outline {
+    background-color: #ffffff !important;
+    border: 2px solid #111111 !important; /* إطار أسود واضح */
+    color: #111111 !important; /* لون الخط أسود صريح */
+
+    &:hover {
+      background-color: #f5f5f5 !important;
+    }
+  }
+
+  // 3️⃣ الـ Variant: "primary" (الوردي الرياضي / أو لون الهوية الأساسي بالمشروع)
+  &--primary {
+    background-color: #ff0055 !important;
+    color: #ffffff !important;
+    border: 1px solid transparent;
+
+    &:hover {
+      background-color: darken(#ff0055, 7%) !important;
+    }
+  }
+
+  // 4️⃣ الـ Variant: "secondary" (الأزرق الرياضي - للاستخدامات البديلة)
+  &--secondary {
+    background-color: #1a56ff !important;
+    color: #ffffff !important;
+    border: 1px solid transparent;
+
+    &:hover {
+      background-color: darken(#1a56ff, 7%) !important;
+    }
+  }
+
+  // 5️⃣ الـ Variant: "ghost" (شفاف بدون حدود)
+  &--ghost {
+    background-color: transparent !important;
+    color: #111111 !important;
+    border: none;
+
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.05) !important;
+    }
+  }
+
+  // وضع الـ Disabled لتعطيل الأزرار عند الحاجة
+  &:disabled,
+  &.btn--disabled {
+    background-color: #cccccc !important;
+    color: #888888 !important;
+    border-color: #cccccc !important;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}

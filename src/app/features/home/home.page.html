@@ -1,0 +1,226 @@
+<!-- Hero -->
+<section class="hero">
+  <div class="hero__bg" aria-hidden="true">
+    <img src="assets/images/1.png" alt="" />
+  </div>
+  <div class="hero__container">
+    <div class="hero__content">
+      <h1 class="hero__title">
+        <span class="hero__title-line hero__title-line--upper">
+          <span class="hero__accent">RUN</span> FASTER,
+        </span>
+        <span class="hero__title-line">Own Closer</span>
+      </h1>
+      <hr class="hero__divider" />
+      <p class="hero__subtitle">Ultimate power in every step.</p>
+      <a class="hero__btn" routerLink="/products">Shop Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- Shop by Category -->
+<section class="section categories">
+  <div class="section__container">
+    <h2 class="section__title">SHOP BY CATEGORY</h2>
+    <div class="categories__grid">
+      <a
+        *ngFor="let cat of categories"
+        [routerLink]="cat.route"
+        class="categories__card"
+      >
+        <img
+          [src]="cat.image"
+          [alt]="cat.title"
+          loading="lazy"
+          class="categories__img"
+        />
+        <div class="categories__overlay">
+          <span class="categories__label">{{ cat.title }}</span>
+          <span class="categories__arrow" aria-hidden="true">
+            <app-icon name="arrow-right" [size]="14"></app-icon>
+          </span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Best Sellers -->
+<section class="section best-sellers">
+  <div class="section__container">
+    <h2 class="section__title">Best Sellers</h2>
+    <app-product-grid [products]="bestSellers" [columns]="3"></app-product-grid>
+  </div>
+</section>
+
+<!-- Sole Innovation -->
+<section class="section sole-innovation">
+  <div class="section__container sole-innovation__grid">
+    <div class="sole-innovation__content">
+      <h2 class="sole-innovation__title">
+        <span class="sole-innovation__title-row">
+          <span>SOLE</span>
+          <app-icon name="shoe" [size]="36"></app-icon>
+        </span>
+        <span>INNOVATION</span>
+      </h2>
+      <p>
+        Engineered with reactive nitrogen-infused foam that returns 85% of your
+        energy with every single step, energy return.
+      </p>
+      <a class="sole-innovation__btn" routerLink="/products">Explore &rarr;</a>
+    </div>
+    <div class="sole-innovation__image">
+      <img
+        src="assets/images/8.png"
+        alt="Flexible shoe sole technology"
+        loading="lazy"
+      />
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="features">
+  <div class="section__container features__grid">
+    <div *ngFor="let feature of features" class="features__item">
+      <app-icon [name]="feature.icon" [size]="32"></app-icon>
+      <h3>{{ feature.title }}</h3>
+      <p>{{ feature.desc }}</p>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section testimonials">
+  <div class="section__container">
+    <div class="testimonials__header">
+      <h2 class="section__title">What Our Runners Say</h2>
+      <div class="testimonials__nav">
+        <button
+          type="button"
+          class="testimonials__nav-btn"
+          aria-label="Previous testimonial"
+          (click)="prevTestimonial()"
+        >
+          <app-icon name="arrow-left" [size]="18"></app-icon>
+        </button>
+        <button
+          type="button"
+          class="testimonials__nav-btn testimonials__nav-btn--active"
+          aria-label="Next testimonial"
+          (click)="nextTestimonial()"
+        >
+          <app-icon name="arrow-right" [size]="18"></app-icon>
+        </button>
+      </div>
+    </div>
+    <div class="testimonials__grid">
+      <article
+        *ngFor="let t of visibleTestimonials()"
+        class="testimonials__card"
+      >
+        <app-icon
+          name="quote"
+          [size]="24"
+          class="testimonials__quote-icon"
+        ></app-icon>
+        <p class="testimonials__quote">{{ t.quote }}</p>
+        <div class="testimonials__footer">
+          <img [src]="t.avatar" [alt]="t.author" />
+          <div>
+            <strong>{{ t.author }}</strong>
+            <span>{{ t.date }}</span>
+          </div>
+          <div class="testimonials__score">
+            <span class="testimonials__star" aria-hidden="true">★</span>
+            <span>{{ t.rating }}</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Inspiration -->
+<section class="inspiration">
+  <div class="section__container inspiration__grid">
+    <div class="inspiration__image">
+      <!-- Empty spacer for background shoe image grid alignment -->
+    </div>
+    <div class="inspiration__content">
+      <h2 class="inspiration__title">WANT INSPIRATION?</h2>
+      <p>
+        Visit the style room for styling tips and fashion trends, discover how
+        to elevate your streetwear game and match your run on run sneakers with
+        the latest the seasonal looks, get exclusive access to influencer
+        lookbooks and community styles. new curation drops every friday.
+      </p>
+      <app-button variant="ghost" [normalCase]="true"
+        >Enter The Style Room &rarr;</app-button
+      >
+    </div>
+  </div>
+  <img
+    src="assets/images/logo.png"
+    alt=""
+    class="inspiration__logo"
+    aria-hidden="true"
+  />
+</section>
+<!-- Featured Collection -->
+<section class="featured-collection">
+  <img
+    src="assets/images/13.png"
+    alt="Urban runner collection"
+    class="featured-collection__bg"
+  />
+  <div class="featured-collection__overlay">
+    <span class="featured-collection__tag">DESIGNED TO MOVE</span>
+    <h2 class="featured-collection__title">RUN ON YOUR OWN TERMS</h2>
+    <p>
+      Experience the ultimate evolution of speed and lightweight performance.
+    </p>
+    <a
+      class="btn"
+      style="
+        display: inline-flex;
+        padding: 14px 36px;
+        background: #ff0055;
+        color: #fff;
+        font-weight: 700;
+        border-radius: 6px;
+        text-decoration: none;
+      "
+      routerLink="/products"
+    >
+      EXPLORE THE COLLECTION
+    </a>
+  </div>
+  <img
+    src="assets/images/logo.png"
+    alt=""
+    class="featured-collection__logo"
+    aria-hidden="true"
+  />
+</section>
+
+<!-- Editorial -->
+<section class="section editorial">
+  <div class="section__container editorial__grid">
+    <a
+      *ngFor="let item of editorials"
+      routerLink="/products"
+      class="editorial__card"
+    >
+      <img [src]="item.image" [alt]="item.alt" loading="lazy" />
+      <div class="editorial__content">
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.subtitle }}</p>
+        <span class="editorial__arrow" aria-hidden="true">
+          <app-icon name="arrow-right" [size]="16"></app-icon>
+        </span>
+      </div>
+    </a>
+  </div>
+</section>

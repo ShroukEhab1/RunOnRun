@@ -1,0 +1,310 @@
+@use "../../../../styles/variables" as *;
+@use "../../../../styles/mixins" as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: $z-header;
+  background: $color-white;
+  border-bottom: 1px solid $color-border;
+
+  &--mega-open {
+    border-bottom-color: transparent;
+  }
+
+  &__container {
+    @include container;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+    gap: $spacing-lg;
+  }
+
+  &__logo {
+    transition: opacity $transition-fast;
+
+    &:hover {
+      opacity: 0.8;
+    }
+
+    img {
+      width: 40px;
+      height: auto;
+      filter: brightness(0);
+    }
+  }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xl;
+  }
+
+  &__nav-item {
+    position: relative;
+
+    &--mega .header__link:hover {
+      color: $color-primary;
+    }
+  }
+
+  &__link {
+    font-size: $font-size-small;
+    font-weight: 500;
+    color: $color-text-primary;
+    transition: color $transition-fast;
+    position: relative;
+    padding-bottom: 4px;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: $color-primary;
+      transition: width $transition-fast;
+    }
+
+    &:hover,
+    &--active {
+      color: $color-primary;
+
+      &::after {
+        width: 100%;
+      }
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+  }
+
+  &__action,
+  &__avatar {
+    position: relative;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: $color-text-primary;
+    padding: $spacing-xs;
+    display: flex;
+    align-items: center;
+    transition:
+      color $transition-fast,
+      transform $transition-fast;
+
+    &:hover {
+      color: $color-primary;
+      transform: translateY(-1px);
+
+      .header__tooltip {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(-50%) translateY(0);
+      }
+    }
+
+    &--cart {
+      margin-right: $spacing-xs;
+    }
+  }
+
+  &__avatar {
+    border-radius: 50%;
+    overflow: visible;
+    width: 36px;
+    height: 36px;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+  }
+
+  &__tooltip {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    background: $color-text-primary;
+    color: $color-white;
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: $border-radius-sm;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity $transition-fast,
+      transform $transition-fast;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  &__badge {
+    position: absolute;
+    top: -2px;
+    right: -4px;
+    background: $color-primary;
+    color: $color-white;
+    font-size: 10px;
+    font-weight: 700;
+    min-width: 18px;
+    height: 18px;
+    border-radius: $border-radius-pill;
+    @include flex-center;
+    padding: 0 4px;
+  }
+
+  &__menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: $spacing-sm;
+
+    span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: $color-text-primary;
+    }
+  }
+
+  @include respond-to(md) {
+    &__menu-toggle {
+      display: flex;
+    }
+
+    &__nav {
+      position: fixed;
+      top: 72px;
+      left: 0;
+      right: 0;
+      background: $color-white;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: $spacing-lg;
+      border-bottom: 1px solid $color-border;
+      transform: translateY(-120%);
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        transform $transition-base,
+        opacity $transition-base;
+
+      &--open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+    }
+  }
+}
+
+.mega-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background-color: #f6f6f6; /* لون الخلفية الرمادي الفاتح جداً الموضح بالصورة */
+  padding: 40px 0;
+  border-top: 1px solid #e5e5e5;
+  z-index: 1000;
+
+  &__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  &__columns {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr) 2.5fr; /* 4 أعمدة متساوية للقوائم + عمود عريض للصورة */
+    gap: 24px;
+  }
+
+  &__title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #111;
+    margin-bottom: 16px;
+  }
+
+  &__links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      margin-bottom: 10px;
+
+      a {
+        font-size: 14px;
+        color: #707072; /* اللون الرمادي المكتوب به العناصر الفرعية */
+        text-decoration: none;
+        transition: color 0.2s;
+
+        &:hover {
+          color: #111; /* يتحول للأسود عند الـ hover */
+        }
+      }
+    }
+  }
+  &__featured {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  &__image {
+    width: 100%;
+    height: auto;
+    border-radius: 4px; /* انحناء بسيط للصورة كالموجود بالديزاين */
+    object-fit: cover;
+    margin-bottom: 16px;
+  }
+
+  &__featured-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #111;
+    margin-bottom: 4px;
+  }
+
+  &__explore {
+    font-size: 14px;
+    color: #111;
+    text-decoration: underline; /* خط تحت نص الرابط المساعد */
+    font-weight: 500;
+
+    &:hover {
+      color: #707072;
+    }
+  }
+}
+
+@keyframes megaFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

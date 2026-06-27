@@ -1,0 +1,161 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+.products-page {
+  @include section-padding;
+
+  &__container {
+    @include container;
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: $spacing-lg 0 $spacing-2xl;
+  }
+
+  &__title {
+    @include heading-display;
+    font-size: $font-size-h1;
+    font-weight: 700;
+
+    @include respond-to(md) {
+      font-size: 32px;
+    }
+  }
+
+  &__count {
+    font-weight: 400;
+    color: $color-text-secondary;
+    font-size: $font-size-h3;
+  }
+
+  &__sort {
+    padding: 10px 16px;
+    border: 1px solid $color-border;
+    border-radius: $border-radius-md;
+    background: $color-white;
+    font-size: $font-size-small;
+    cursor: pointer;
+  }
+
+  &__filter-toggle {
+    display: none;
+    margin-bottom: $spacing-md;
+    padding: 10px 20px;
+    background: $color-text-primary;
+    color: $color-white;
+    border: none;
+    border-radius: $border-radius-md;
+    cursor: pointer;
+    font-size: $font-size-small;
+  }
+
+  &__layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: $spacing-2xl;
+  }
+
+  @include respond-to(md) {
+    &__filter-toggle {
+      display: block;
+    }
+
+    &__layout {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.filters {
+  &__group {
+    margin-bottom: $spacing-xl;
+    padding-bottom: $spacing-lg;
+    border-bottom: 1px solid $color-border;
+  }
+
+  &__title {
+    font-size: $font-size-body;
+    font-weight: 700;
+    margin-bottom: $spacing-md;
+  }
+
+  &__check {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    font-size: $font-size-small;
+    color: $color-text-secondary;
+    margin-bottom: $spacing-sm;
+    cursor: pointer;
+  }
+
+  &__sizes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: $spacing-sm;
+  }
+
+  &__size {
+    padding: 8px;
+    border: 1px solid $color-border;
+    border-radius: $border-radius-sm;
+    background: $color-white;
+    font-size: $font-size-small;
+    cursor: pointer;
+    transition: background $transition-fast, color $transition-fast, border-color $transition-fast;
+
+    &:hover {
+      border-color: $color-text-primary;
+    }
+
+    &--active {
+      background: $color-text-primary;
+      color: $color-white;
+      border-color: $color-text-primary;
+    }
+  }
+
+  &__range {
+    width: 100%;
+    accent-color: $color-primary;
+  }
+
+  &__price-label {
+    font-size: $font-size-small;
+    color: $color-text-secondary;
+    margin-top: $spacing-sm;
+  }
+
+  &__colors {
+    display: flex;
+    gap: $spacing-sm;
+  }
+
+  &__color {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform $transition-fast, border-color $transition-fast;
+
+    &:hover {
+      transform: scale(1.1);
+    }
+
+    &--active {
+      border-color: $color-text-primary;
+    }
+  }
+
+  @include respond-to(md) {
+    display: none;
+
+    &--open {
+      display: block;
+    }
+  }
+}

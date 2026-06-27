@@ -1,0 +1,760 @@
+@use "../../../styles/variables" as *;
+@use "../../../styles/mixins" as *;
+
+.section {
+  @include section-padding;
+  background: $color-white;
+
+  &__container {
+    @include container;
+  }
+
+  &__title {
+    @include heading-display;
+    font-size: $font-size-h2;
+    font-weight: 700;
+    margin-bottom: $spacing-2xl;
+    color: $color-text-primary;
+  }
+}
+
+.hero {
+  position: relative;
+  background: $color-hero-dark;
+  display: grid;
+
+  &__bg {
+    grid-area: 1 / 1;
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+  }
+
+  &__container {
+    grid-area: 1 / 1;
+    @include container;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding-top: $spacing-2xl;
+    padding-bottom: $spacing-2xl;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  &__content {
+    width: 100%;
+    max-width: 480px;
+    text-align: left;
+    margin-right: auto;
+    pointer-events: auto;
+  }
+
+  &__title {
+    font-family: $font-racing;
+    font-weight: 400;
+    font-size: $font-size-display;
+    color: $color-white;
+    line-height: 1.05;
+    margin-bottom: $spacing-md;
+    letter-spacing: 0.02em;
+  }
+
+  &__title-line {
+    display: block;
+
+    &--upper {
+      text-transform: uppercase;
+    }
+  }
+
+  &__accent {
+    color: $color-primary;
+  }
+
+  &__divider {
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.35);
+    margin: $spacing-md 0;
+    width: 100%;
+  }
+
+  &__subtitle {
+    font-family: $font-inter;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: $font-size-h4;
+    font-weight: 400;
+    margin-bottom: $spacing-xl;
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 32px;
+    background: $color-primary;
+    color: $color-white;
+    font-family: $font-inter;
+    font-size: $font-size-body;
+    font-weight: 600;
+    line-height: 1;
+    border-radius: $border-radius-pill;
+    text-decoration: none;
+    transition:
+      opacity $transition-fast,
+      transform $transition-fast;
+
+    &:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+      color: $color-white;
+    }
+  }
+
+  @include respond-to(md) {
+    &__title {
+      font-size: 44px;
+    }
+  }
+}
+
+.categories {
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $spacing-lg;
+  }
+
+  &__card {
+    position: relative;
+    border-radius: $border-radius-lg;
+    overflow: hidden;
+    aspect-ratio: 3/4;
+    display: block;
+
+    &:hover {
+      .categories__img {
+        transform: scale(1.06);
+      }
+
+      .categories__overlay {
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+      }
+
+      .categories__arrow {
+        transform: translateX(4px);
+        background: $color-white;
+      }
+    }
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform $transition-base;
+  }
+
+  &__overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: $spacing-lg;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+    color: $color-white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background $transition-base;
+  }
+
+  &__label {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  &__arrow {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: $color-white;
+    color: $color-text-primary;
+    @include flex-center;
+    transition:
+      transform $transition-fast,
+      background $transition-fast;
+  }
+
+  @include respond-to(md) {
+    &__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.sole-innovation {
+  background: $color-white;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: $spacing-3xl;
+    align-items: center;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  &__title {
+    @include heading-display;
+    font-size: $font-size-h1;
+    font-weight: 700;
+    line-height: 1.05;
+    margin-bottom: $spacing-lg;
+    color: $color-text-primary;
+
+    &-row {
+      display: flex;
+      align-items: center;
+      gap: $spacing-md;
+    }
+
+    span:last-child {
+      display: block;
+      margin-top: $spacing-xs;
+    }
+
+    app-icon {
+      color: $color-text-primary;
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+  }
+
+  &__content p {
+    color: $color-text-secondary;
+    font-family: $font-inter;
+    font-size: $font-size-body;
+    font-weight: 400;
+    line-height: 1.7;
+    margin-bottom: $spacing-xl;
+    max-width: 440px;
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-sm;
+    padding: 16px 36px;
+    background: $color-primary;
+    color: $color-white;
+    font-family: $font-inter;
+    font-size: $font-size-body;
+    font-weight: 700;
+    line-height: 1;
+    border-radius: $border-radius-md;
+    text-decoration: none;
+    transition:
+      opacity $transition-fast,
+      transform $transition-fast;
+
+    &:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+      color: $color-white;
+    }
+  }
+
+  &__image {
+    background: #f7f7f7;
+    border-radius: $border-radius-lg;
+    min-height: 440px;
+    padding: $spacing-xl;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: auto;
+      min-height: 380px;
+      max-height: 420px;
+      object-fit: contain;
+      transform: scale(1.12);
+    }
+  }
+
+  @include respond-to(md) {
+    &__grid {
+      grid-template-columns: 1fr;
+      gap: $spacing-2xl;
+    }
+
+    &__title {
+      font-size: 32px;
+    }
+
+    &__image {
+      min-height: 320px;
+      padding: $spacing-lg;
+
+      img {
+        min-height: 280px;
+        max-height: 320px;
+        transform: scale(1.05);
+      }
+    }
+  }
+}
+
+.features {
+  background: $color-text-primary;
+  padding: $spacing-3xl 0;
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" opacity="0.04"><path d="M20 80l10-30h20l10 30z" fill="white"/></svg>');
+  background-size: 120px 120px;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $spacing-2xl;
+    text-align: center;
+    color: $color-white;
+  }
+
+  &__item {
+    h3 {
+      font-size: $font-size-h4;
+      font-style: italic;
+      margin: $spacing-md 0 $spacing-sm;
+      transition: color $transition-fast;
+    }
+
+    p {
+      font-size: $font-size-small;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.6;
+    }
+
+    &:hover h3 {
+      color: $color-primary;
+    }
+  }
+
+  @include respond-to(md) {
+    &__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.testimonials {
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $spacing-lg;
+
+    .section__title {
+      margin-bottom: 0;
+    }
+  }
+
+  &__nav {
+    display: flex;
+    gap: $spacing-sm;
+  }
+
+  &__nav-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid $color-border;
+    cursor: pointer;
+    @include flex-center;
+    background: $color-bg-light;
+    color: $color-text-secondary;
+    transition:
+      background $transition-fast,
+      color $transition-fast,
+      transform $transition-fast;
+
+    &:hover {
+      transform: scale(1.05);
+    }
+
+    &--active {
+      background: $color-primary;
+      color: $color-white;
+      border-color: $color-primary;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $spacing-lg;
+  }
+
+  &__card {
+    background: $color-white;
+    border-radius: $border-radius-lg;
+    padding: $spacing-lg;
+    box-shadow: $shadow-card;
+    border: 1px solid $color-border;
+    transition:
+      box-shadow $transition-fast,
+      transform $transition-fast;
+
+    &:hover {
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+      transform: translateY(-2px);
+    }
+  }
+
+  &__quote-icon {
+    color: $color-bg-light;
+  }
+
+  &__score {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: $font-size-small;
+    color: $color-text-secondary;
+    font-weight: 600;
+  }
+
+  &__star {
+    color: #fbbf24;
+    font-size: $font-size-body;
+  }
+
+  &__quote {
+    font-size: $font-size-small;
+    color: $color-text-secondary;
+    line-height: 1.7;
+    margin: $spacing-md 0;
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+
+    img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    div {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+
+      strong {
+        font-size: $font-size-small;
+      }
+
+      span {
+        font-size: $font-size-xs;
+        color: $color-text-secondary;
+      }
+    }
+  }
+
+  @include respond-to(md) {
+    &__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.inspiration {
+  background-image: url("/assets/images/12.png");
+  background-size: cover;
+  background-position: left center;
+  background-repeat: no-repeat;
+  padding: 60px 0;
+  margin-bottom: $spacing-section;
+  position: relative;
+  color: $color-white;
+
+  &__logo {
+    position: absolute;
+    bottom: $spacing-lg;
+    right: $spacing-2xl;
+    width: 32px;
+    opacity: 0.2;
+    filter: brightness(0) invert(1);
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: $spacing-3xl;
+  }
+
+  &__image {
+    min-height: 300px;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  &__title {
+    font-family: $font-inter;
+    font-size: 44px;
+    font-weight: 300;
+    color: $color-white;
+    margin-bottom: $spacing-md;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  &__content p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: $font-size-small;
+    line-height: 1.8;
+    margin-bottom: $spacing-xl;
+    max-width: 480px;
+  }
+
+  @include respond-to(md) {
+    background-position: 25% center;
+
+    &__grid {
+      grid-template-columns: 1fr;
+      gap: $spacing-2xl;
+    }
+
+    &__image {
+      display: none;
+    }
+
+    &__title {
+      font-size: 32px;
+    }
+  }
+}
+.featured-collection {
+  position: relative;
+  width: 100%;
+
+  // 1️⃣ الحل السحري: نلغي الـ height الثابت ونحدد نسبة عرض إلى ارتفاع سينمائية عريضة
+  aspect-ratio: 21 / 9;
+
+  // لضمان عدم صغر السيكشن على الشاشات الصغيرة جداً
+  min-height: 500px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: $spacing-xl 0;
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+
+    // 2️⃣ توسيط كامل متوازن للصورة الأصلية العريضة
+    object-fit: cover;
+    object-position: center center;
+  }
+
+  &__overlay {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    // 3️⃣ مسافات داخلية متوازنة لكي لا يغطي الكارت مساحة السيكشن بالكامل
+    padding: 40px $spacing-2xl;
+    border-radius: $border-radius-xl;
+    max-width: 600px;
+    width: 90%;
+    color: $color-white;
+    transition:
+      background $transition-base,
+      transform $transition-base;
+
+    &:hover {
+      background: rgba(0, 0, 0, 0.5);
+      transform: scale(1.01);
+    }
+  }
+
+  &__tag {
+    font-family: $font-inter;
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: $spacing-md;
+    display: block;
+  }
+
+  &__title {
+    font-family: $font-inter;
+    font-size: 36px; /* تقليل حجم الخط قليلاً ليتناسق مع أبعاد السيكشن الأنيقة */
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    margin: 0 0 $spacing-md;
+    color: $color-white;
+
+    @include respond-to(md) {
+      font-size: 28px;
+    }
+  }
+
+  &__overlay p {
+    font-family: $font-inter;
+    font-size: $font-size-small;
+    font-weight: 400;
+    line-height: 1.6;
+    margin-bottom: $spacing-xl;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 440px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  app-button {
+    display: inline-flex;
+    margin-top: $spacing-sm;
+
+    ::ng-deep .btn {
+      padding: 12px 32px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      border-radius: $border-radius-md;
+    }
+  }
+
+  &__logo {
+    position: absolute;
+    bottom: $spacing-lg;
+    right: $spacing-2xl;
+    width: 32px;
+    opacity: 0.5;
+    filter: brightness(0) invert(1);
+    z-index: 2;
+  }
+}
+
+.editorial {
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $spacing-lg;
+  }
+
+  &__card {
+    position: relative;
+    border-radius: $border-radius-lg;
+    overflow: hidden;
+    aspect-ratio: 16/10;
+    display: block;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform $transition-base;
+    }
+
+    &:hover {
+      img {
+        transform: scale(1.04);
+      }
+
+      .editorial__content p::after {
+        width: 48px;
+      }
+
+      .editorial__arrow {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+  }
+
+  &__content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: $spacing-lg;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+    color: $color-white;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xs;
+
+    h3 {
+      font-size: $font-size-h3;
+      font-weight: 700;
+    }
+
+    p {
+      font-size: $font-size-small;
+      opacity: 0.9;
+      position: relative;
+      padding-bottom: $spacing-sm;
+
+      &::after {
+        content: "";
+        display: block;
+        width: 32px;
+        height: 2px;
+        background: $color-white;
+        margin-top: $spacing-sm;
+        transition: width $transition-fast;
+      }
+    }
+  }
+
+  &__arrow {
+    position: absolute;
+    bottom: $spacing-lg;
+    right: $spacing-lg;
+    opacity: 0;
+    transform: translateX(-8px);
+    transition:
+      opacity $transition-fast,
+      transform $transition-fast;
+  }
+
+  @include respond-to(md) {
+    &__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}

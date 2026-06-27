@@ -1,0 +1,43 @@
+<div class="cart-page">
+  <div class="cart-page__container">
+    <app-breadcrumbs [items]="breadcrumbs"></app-breadcrumbs>
+
+    <h1 class="cart-page__title">
+      Your Bag <span class="cart-page__count">({{ cart.itemCount() }} items)</span>
+    </h1>
+
+    <div class="cart-page__layout">
+      <div class="cart-page__items">
+        <app-cart-line-item
+          *ngFor="let item of cart.cartItems()"
+          [item]="item"
+          (quantityChange)="onQuantityChange(item.id, $event)"
+          (remove)="onRemove(item.id)"
+        ></app-cart-line-item>
+
+        <p *ngIf="cart.cartItems().length === 0" class="cart-page__empty">
+          Your bag is empty. <a routerLink="/products">Continue shopping</a>
+        </p>
+      </div>
+
+      <aside class="cart-page__summary">
+        <app-order-summary
+          [items]="cart.cartItems()"
+          [subtotal]="cart.subtotal()"
+          [buttonLabel]="'Checkout'"
+          (checkout)="checkout()"
+        ></app-order-summary>
+        <p class="cart-page__legal">
+          By completing your purchase you agree to our
+          <a href="#">Terms of Use</a>, <a href="#">Terms of Sale</a>,
+          <a href="#">Return Policy</a> and <a href="#">Privacy Policy</a>.
+        </p>
+      </aside>
+    </div>
+
+    <section class="cart-page__also-bought">
+      <h2>People Also Bought</h2>
+      <app-product-grid [products]="alsoBought" [columns]="4"></app-product-grid>
+    </section>
+  </div>
+</div>

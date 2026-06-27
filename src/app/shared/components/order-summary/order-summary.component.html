@@ -1,0 +1,46 @@
+<div class="order-summary">
+  <h3 class="order-summary__title">Order Summary</h3>
+
+  <div *ngIf="showItems" class="order-summary__items">
+    <div *ngFor="let item of items" class="order-summary__item">
+      <img [src]="item.image" [alt]="item.name" />
+      <div>
+        <p class="order-summary__item-name">{{ item.name }}</p>
+        <p class="order-summary__item-meta">Color: {{ item.color }} &nbsp; Size: {{ item.size }}</p>
+        <p class="order-summary__item-price">${{ item.price }}.00</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="order-summary__row">
+    <span>Subtotal</span>
+    <span>${{ subtotal }}</span>
+  </div>
+  <div class="order-summary__row">
+    <span>Delivery</span>
+    <span>Free</span>
+  </div>
+
+  <div class="order-summary__field">
+    <label for="order-note">Add Order Note</label>
+    <textarea id="order-note" [(ngModel)]="orderNote" placeholder="How can we help you?" rows="3"></textarea>
+  </div>
+
+  <div class="order-summary__field">
+    <label for="discount-code">Add Discount Code</label>
+    <input id="discount-code" type="text" [(ngModel)]="discountCode" placeholder="Enter discount code" />
+  </div>
+
+  <div class="order-summary__total">
+    <span>Total:</span>
+    <span>${{ subtotal }}</span>
+  </div>
+
+  <app-button variant="dark" [fullWidth]="true" (clicked)="checkout.emit()">
+    {{ buttonLabel }}
+  </app-button>
+
+  <p *ngIf="guestNote" class="order-summary__guest">
+    You're checking out as a guest. <a href="#">Create an account</a> to track your orders.
+  </p>
+</div>

@@ -1,0 +1,112 @@
+<div class="checkout-page">
+  <div class="checkout-page__container">
+    <app-breadcrumbs [items]="breadcrumbs"></app-breadcrumbs>
+
+    <div class="checkout-page__layout">
+      <div class="checkout-page__forms">
+        <section class="checkout-card">
+          <h2>Contact Information</h2>
+          <div class="checkout-card__fields">
+            <div class="field">
+              <label for="fullName">Full Name *</label>
+              <input id="fullName" type="text" [(ngModel)]="contact.fullName" required />
+            </div>
+            <div class="field">
+              <label for="email">Email *</label>
+              <input id="email" type="email" [(ngModel)]="contact.email" placeholder="you@example.com" required />
+            </div>
+            <div class="field">
+              <label for="phone">Phone Number *</label>
+              <input id="phone" type="tel" [(ngModel)]="contact.phone" placeholder="+20 123 456 7890" required />
+            </div>
+          </div>
+          <p class="checkout-card__signin">
+            Already have an account? <a href="#">Sign in</a>
+          </p>
+        </section>
+
+        <section class="checkout-card">
+          <h2>Shipping Address</h2>
+          <div class="checkout-card__fields">
+            <div class="field field--full">
+              <label for="street">Street Address *</label>
+              <input id="street" type="text" [(ngModel)]="shipping.street" placeholder="123 Street Name" required />
+            </div>
+            <div class="field">
+              <label for="city">City *</label>
+              <select id="city" [(ngModel)]="shipping.city">
+                <option value="">Select City</option>
+                <option value="Cairo">Cairo</option>
+                <option value="Alexandria">Alexandria</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="district">District *</label>
+              <select id="district" [(ngModel)]="shipping.district">
+                <option value="">Enter District</option>
+                <option value="Downtown">Downtown</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="country">Country *</label>
+              <select id="country" [(ngModel)]="shipping.country">
+                <option value="Egypt">Egypt</option>
+                <option value="USA">USA</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section class="checkout-card">
+          <h2>Payment Method</h2>
+          <label class="payment-option" [class.payment-option--active]="paymentMethod === 'cod'">
+            <input type="radio" name="payment" value="cod" [(ngModel)]="paymentMethod" />
+            <span>Cash on Delivery (COD)</span>
+          </label>
+          <label class="payment-option" [class.payment-option--active]="paymentMethod === 'card'">
+            <input type="radio" name="payment" value="card" [(ngModel)]="paymentMethod" />
+            <span>Pay with Mastercard, Visa, Valu</span>
+            <div class="payment-option__icons">
+              <img src="assets/images/30.png" alt="Mastercard" width="32" />
+              <img src="assets/images/29.png" alt="Visa" width="32" />
+              <img src="assets/images/31.png" alt="valU" width="32" />
+            </div>
+          </label>
+          <div class="checkout-card__fields" *ngIf="paymentMethod === 'card'">
+            <div class="field field--full">
+              <label for="cardNumber">Card number</label>
+              <input id="cardNumber" type="text" [(ngModel)]="card.number" placeholder="1234 5678 9012 3456" />
+            </div>
+            <div class="field">
+              <label for="expiry">Expiration date (MM / YY)</label>
+              <input id="expiry" type="text" [(ngModel)]="card.expiry" placeholder="MM / YY" />
+            </div>
+            <div class="field">
+              <label for="cvc">Security code</label>
+              <input id="cvc" type="text" [(ngModel)]="card.cvc" placeholder="CVC" />
+            </div>
+            <div class="field field--full">
+              <label for="cardName">Name on card</label>
+              <input id="cardName" type="text" [(ngModel)]="card.name" />
+            </div>
+          </div>
+          <label class="checkout-card__checkbox">
+            <input type="checkbox" [(ngModel)]="useShippingAsBilling" />
+            Use shipping address as billing address
+          </label>
+        </section>
+      </div>
+
+      <aside class="checkout-page__summary">
+        <app-order-summary
+          [items]="cart.cartItems()"
+          [subtotal]="cart.subtotal()"
+          [showItems]="true"
+          [buttonLabel]="'Pay Now'"
+          [guestNote]="true"
+          (checkout)="payNow()"
+        ></app-order-summary>
+      </aside>
+    </div>
+  </div>
+</div>

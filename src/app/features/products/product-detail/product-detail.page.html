@@ -1,0 +1,134 @@
+<div class="pdp" *ngIf="product">
+  <div class="pdp__container">
+    <app-breadcrumbs [items]="breadcrumbs"></app-breadcrumbs>
+
+    <div class="pdp__hero">
+      <div class="pdp__gallery">
+        <div class="pdp__main-image">
+          <img [src]="selectedImage" [alt]="product.name" />
+        </div>
+        <div class="pdp__thumbs">
+          <button
+            *ngFor="let img of product.images; let i = index"
+            type="button"
+            class="pdp__thumb"
+            [class.pdp__thumb--active]="mainImageIndex === i"
+            (click)="selectImage(i)"
+          >
+            <img [src]="img" [alt]="product.name + ' view ' + (i + 1)" />
+          </button>
+          <button type="button" class="pdp__thumb pdp__thumb--more">+4 more</button>
+        </div>
+      </div>
+
+      <div class="pdp__info">
+        <h1 class="pdp__title">{{ product.name }}</h1>
+        <p class="pdp__category">{{ product.subcategory }}</p>
+        <div class="pdp__rating">
+          <app-rating-stars [rating]="5" [size]="18"></app-rating-stars>
+          <a href="#" class="pdp__reviews-link">({{ product.reviewCount }} Reviews)</a>
+        </div>
+        <p class="pdp__desc">{{ product.description }}</p>
+        <p class="pdp__price">${{ product.price }}.00</p>
+
+        <div class="pdp__option">
+          <span class="pdp__option-label">Color</span>
+          <div class="pdp__colors">
+            <button
+              *ngFor="let color of product.colors"
+              type="button"
+              class="pdp__color"
+              [style.background]="color.hex"
+              [class.pdp__color--active]="selectedColor === color.name"
+              [attr.aria-label]="color.name"
+              (click)="selectColor(color.name)"
+            ></button>
+          </div>
+        </div>
+
+        <div class="pdp__option">
+          <div class="pdp__option-header">
+            <span class="pdp__option-label">Size</span>
+            <a href="#" class="pdp__size-guide">Size Guide</a>
+          </div>
+          <div class="pdp__sizes">
+            <button
+              *ngFor="let size of product.sizes"
+              type="button"
+              class="pdp__size"
+              [class.pdp__size--active]="selectedSize === size"
+              (click)="selectSize(size)"
+            >
+              {{ size }}
+            </button>
+          </div>
+        </div>
+
+        <div class="pdp__actions">
+          <app-button variant="dark" [fullWidth]="true" (clicked)="addToBag()">
+            <app-icon name="cart" [size]="18"></app-icon>
+            Add to bag
+          </app-button>
+          <button type="button" class="pdp__wishlist" aria-label="Add to wishlist">
+            <app-icon name="heart" [size]="20"></app-icon>
+          </button>
+        </div>
+
+        <p class="pdp__delivery">
+          <app-icon name="truck" [size]="16"></app-icon>
+          Free Delivery on orders over $30.00
+        </p>
+      </div>
+    </div>
+
+    <app-accordion title="Reviews" [open]="true">
+      <div class="pdp__reviews">
+        <div class="pdp__reviews-list">
+          <article *ngFor="let review of product.reviews" class="pdp__review">
+            <div class="pdp__review-header">
+              <img [src]="review.avatar" [alt]="review.author" />
+              <div>
+                <strong>{{ review.author }}</strong>
+                <span>{{ review.date }}</span>
+              </div>
+              <app-rating-stars [rating]="review.rating" [size]="14"></app-rating-stars>
+            </div>
+            <p>{{ review.comment }}</p>
+            <div class="pdp__review-actions">
+              <button type="button">Reply</button>
+              <button type="button"><app-icon name="thumbs-up" [size]="14"></app-icon> {{ review.helpful }}</button>
+              <button type="button"><app-icon name="thumbs-down" [size]="14"></app-icon> {{ review.notHelpful }}</button>
+            </div>
+          </article>
+        </div>
+        <div class="pdp__reviews-summary">
+          <p class="pdp__reviews-score">{{ product.rating }}</p>
+          <app-rating-stars [rating]="5" [size]="20"></app-rating-stars>
+          <div class="pdp__reviews-bars">
+            <div *ngFor="let star of [5,4,3,2,1]" class="pdp__bar-row">
+              <span>{{ star }}</span>
+              <div class="pdp__bar"><div [style.width.%]="getRatingPercent(star)"></div></div>
+              <span class="pdp__bar-count">{{ getRatingCount(star) }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </app-accordion>
+
+    <app-accordion title="Product Details">
+      <ul class="pdp__details">
+        <li *ngFor="let detail of product.details">{{ detail }}</li>
+      </ul>
+    </app-accordion>
+
+    <section class="pdp__related">
+      <h2 class="pdp__related-title">Complete The Look</h2>
+      <app-product-grid [products]="relatedProducts" [columns]="4"></app-product-grid>
+    </section>
+
+    <section class="pdp__related">
+      <h2 class="pdp__related-title">You Might Also Like</h2>
+      <app-product-grid [products]="relatedProducts" [columns]="4"></app-product-grid>
+    </section>
+  </div>
+</div>

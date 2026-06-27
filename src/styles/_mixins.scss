@@ -1,0 +1,100 @@
+@use 'breakpoints' as *;
+@use 'variables' as *;
+
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == xl {
+    @media (max-width: $breakpoint-xl) {
+      @content;
+    }
+  } @else if $breakpoint == lg {
+    @media (max-width: $breakpoint-lg) {
+      @content;
+    }
+  } @else if $breakpoint == md {
+    @media (max-width: $breakpoint-md) {
+      @content;
+    }
+  } @else if $breakpoint == sm {
+    @media (max-width: $breakpoint-sm) {
+      @content;
+    }
+  } @else if $breakpoint == xs {
+    @media (max-width: $breakpoint-xs) {
+      @content;
+    }
+  }
+}
+
+@mixin container {
+  max-width: $container-max;
+  margin: 0 auto;
+  padding-left: $container-padding;
+  padding-right: $container-padding;
+
+  @include respond-to(lg) {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  @include respond-to(md) {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  @include respond-to(xs) {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin heading-display {
+  font-family: $font-racing;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-sm;
+  border: none;
+  border-radius: $border-radius-md;
+  font-family: $font-inter;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity $transition-fast, transform $transition-fast;
+  text-decoration: none;
+
+  &:hover {
+    opacity: 0.9;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin section-padding {
+  padding-top: $spacing-section;
+  padding-bottom: $spacing-section;
+
+  @include respond-to(md) {
+    padding-top: $spacing-3xl;
+    padding-bottom: $spacing-3xl;
+  }
+}

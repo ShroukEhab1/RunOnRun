@@ -1,0 +1,88 @@
+@use '../../../../styles/variables' as *;
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  z-index: $z-drawer;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 420px;
+  max-width: 100%;
+  height: 100vh;
+  background: $color-white;
+  z-index: calc($z-drawer + 1);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform $transition-base;
+  box-shadow: $shadow-drawer;
+
+  &--open {
+    transform: translateX(0);
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: $spacing-lg;
+    border-bottom: 1px solid $color-border;
+  }
+
+  &__title {
+    font-size: $font-size-body;
+    font-weight: 600;
+  }
+
+  &__close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: $spacing-xs;
+  }
+
+  &__items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 $spacing-lg;
+  }
+
+  &__summary {
+    padding: $spacing-lg;
+    border-top: 1px solid $color-border;
+  }
+
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    font-size: $font-size-small;
+    margin-bottom: $spacing-sm;
+
+    &--total {
+      font-size: $font-size-h4;
+      font-weight: 700;
+      margin-top: $spacing-md;
+    }
+  }
+
+  &__shipping-msg {
+    font-size: $font-size-small;
+    color: $color-success;
+    font-weight: 600;
+    margin: $spacing-sm 0;
+  }
+
+  &__actions {
+    padding: $spacing-lg;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+    border-top: 1px solid $color-border;
+  }
+}

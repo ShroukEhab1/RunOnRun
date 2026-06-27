@@ -1,0 +1,20 @@
+<div class="cart-item" [class.cart-item--compact]="compact">
+  <img [src]="item.image" [alt]="item.name" class="cart-item__image" />
+  <div class="cart-item__details">
+    <div class="cart-item__header">
+      <h4 class="cart-item__name">{{ item.name }}</h4>
+      <div class="cart-item__actions" *ngIf="!compact">
+        <button type="button" aria-label="Edit item"><app-icon name="edit" [size]="16"></app-icon></button>
+        <button type="button" aria-label="Remove item" (click)="remove.emit()">
+          <app-icon name="trash" [size]="16"></app-icon>
+        </button>
+      </div>
+    </div>
+    <p class="cart-item__price">${{ item.price }}.00</p>
+    <p class="cart-item__meta">Color: {{ item.color }} &nbsp; Size: {{ item.size }}</p>
+    <app-quantity-stepper
+      [quantity]="item.quantity"
+      (quantityChange)="quantityChange.emit($event)"
+    ></app-quantity-stepper>
+  </div>
+</div>
